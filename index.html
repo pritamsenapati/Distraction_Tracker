@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="google-site-verification" content="abc123XYZ">
+  <title>Focus & Distraction Tracker</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico">
+  <meta name="description"
+    content="Distraction Tracker is a free focus timer web app to track distractions and improve productivity.">
+  <meta name="keywords" content="distraction tracker, focus timer, productivity app, deep work tracker">
+  <meta property="og:title" content="Distraction Tracker">
+  <meta property="og:description" content="Track focus time and understand distractions using this free web app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://distraction-tracker.netlify.app">
+
+
+</head>
+
+<body>
+
+  <header class="app-header">
+    <h1>Focus & Distraction Tracker</h1>
+    <p>Track your focus. Understand your distractions.</p>
+    <button id="themeBtn" class="theme-toggle-icon">☀️</button>
+  </header>
+  <main class="app-container">
+    <section class="timer-section">
+      <h2>Focus Timer</h2>
+      <div class="timer-display" id="timer">
+        00:00
+      </div>
+    </section>
+    <section class="controls-section">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="endBtn" disabled>End Session</button>
+      <button id="summaryBtn">Summary</button>
+    </section>
+    <section class="distraction-section">
+      <h3>Log Distraction</h3>
+      <div class="distraction-buttons" id="dis">
+        <button data-type="Phone">📱 Phone</button>
+        <button data-type="Social Media">📱 Social Media</button>
+        <button data-type="Noise">🔊 Noise</button>
+        <button data-type="Overthinking">🧠 Overthinking</button>
+        <button data-type="Other">❓ Other</button>
+      </div>
+    </section>
+    <section class="summary-section">
+      <h3>Session Summary</h3>
+      <div class="summary-card">
+        <p><strong>Total Time:</strong> <span id="totalTime">--</span></p>
+        <p><strong>Distractions:</strong> <span id="distractionCount">--</span></p>
+        <p><strong>Most Common:</strong> <span id="commonDistraction">--</span></p>
+        <p><strong>Focus Score:</strong> <span id="focusScore">--</span></p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>

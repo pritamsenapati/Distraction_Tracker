@@ -1,0 +1,319 @@
+
+:root {
+    --primary-bg: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --accent-blue: #0ea5e9;
+    --timer-bg: #0f172a;
+    --timer-bg: #0f172a;
+    --timer-text: #38bdf8;
+    --timer-glow: rgba(56, 189, 248, 0.35);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+
+ 
+    --grad-start: linear-gradient(135deg, #22c55e 25%, #16a34a 100%);
+    --grad-pause: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --grad-end: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --grad-reset: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+body {
+    background-color: var(--primary-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    line-height: 1.5;
+
+}
+
+.theme-toggle-icon {
+    position: absolute;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+    right: 27px;
+    top: 25px;
+
+}
+
+.theme-toggle-icon:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.app-header {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+}
+.app-header h1 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-main);
+}
+.timer-display {
+    background: var(--timer-bg);
+    color: var(--timer-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 700;
+    padding: 50px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 0 20px var(--timer-glow);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 20px auto;
+    max-width: 450px;
+}
+.controls-section {
+    text-align: center;
+}
+.controls-section button {
+    margin: 3px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.controls-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    filter: brightness(1.1);
+}
+#startBtn {
+    background: var(--grad-start);
+    color: #fff;
+}
+#pauseBtn {
+    background: var(--grad-pause);
+    color: #fff;
+}
+#endBtn {
+    background: var(--grad-end);
+    color: #fff;
+}
+#resetBtn {
+    background: var(--grad-reset);
+    color: #fff;
+}
+
+.distraction-buttons button {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+    /* Modern pill shape */
+    padding: 10px 22px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.distraction-buttons button:hover {
+    background: #f1f5f9;
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: scale(1.05);
+    font-style: italic;
+    font-weight: 600;
+    margin: 3px;
+}
+
+.distraction-buttons button:active {
+    background: var(--accent-blue);
+    color: #ffffff;
+    transform: scale(0.95);
+}
+
+.summary-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 30px;
+    border: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.summary-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.summary-card span {
+    color: var(--accent-blue);
+    font-size: 24px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 16px;
+}
+
+#summaryBtn {
+    background: var(--grad-pause);
+    color: #fff;
+}
+
+body[data-theme="light"] {
+    background-color: #f4f6f8;
+    color: #1f2937;
+}
+
+body[data-theme="dark"] {
+    background-color: #0f172a;
+    color: #e5e7eb;
+
+    --timer-bg: #020617;
+    --timer-text: #22d3ee;
+    --timer-glow: rgba(34, 211, 238, 0.4);
+}
+
+body[data-theme="purple"] {
+    background-color: #2e1a47;
+    color: #f5e9ff;
+    --timer-bg: #1e102f;
+    --timer-text: #c084fc;
+    --timer-glow: rgba(192, 132, 252, 0.45);
+}
+
+body[data-theme="ocean"] {
+    background-color: #e0f7fa;
+    color: #004d40;
+
+    --timer-bg: #00363a;
+    --timer-text: #4dd0e1;
+    --timer-glow: rgba(77, 208, 225, 0.45);
+}
+
+body[data-theme="forest"] {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    --timer-bg: #0f3d2e;
+    --timer-text: #66bb6a;
+    --timer-glow: rgba(102, 187, 106, 0.45);
+}
+
+body[data-theme="sky"] {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    --timer-bg: #0d1b2a;
+    --timer-text: #64b5f6;
+    --timer-glow: rgba(100, 181, 246, 0.45);
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+#dis {
+  
+    border-bottom: 2px solid black;
+}
+
+@media (max-width: 480px) {
+
+    .app-header {
+        padding: 24px 14px;
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .app-header p {
+        font-size: 0.9rem;
+    }
+
+    .theme-toggle-icon {
+        top: 16px;
+        right: 16px;
+    }
+
+    .timer-display {
+        font-size: 40px;
+        padding: 24px;
+        max-width: 100%;
+    }
+
+    .controls-section {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .controls-section button {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    .distraction-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .distraction-buttons button {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+
+    .summary-card {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+
+    .timer-display {
+        font-size: 52px;
+        padding: 32px;
+    }
+
+    .controls-section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .controls-section button {
+        min-width: 160px;
+    }
+}
+
+@media (min-width: 769px) {
+
+    .controls-section {
+        margin-top: 20px;
+    }
+
+    .timer-display {
+        font-size: 72px;
+    }
+}
